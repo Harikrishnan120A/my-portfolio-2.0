@@ -5,7 +5,6 @@ import {
   Mail, 
   ExternalLink, 
   Code, 
-  Palette, 
   Database,
   Server,
   Menu,
@@ -51,39 +50,39 @@ function App() {
   };
 
   const skills = [
-    { name: 'React', icon: Code, level: 90 },
-    { name: 'TypeScript', icon: Code, level: 85 },
-    { name: 'Node.js', icon: Server, level: 80 },
-    { name: 'Python', icon: Code, level: 85 },
-    { name: 'UI/UX Design', icon: Palette, level: 75 },
-    { name: 'MongoDB', icon: Database, level: 70 },
-    { name: 'PostgreSQL', icon: Database, level: 75 },
-    { name: 'AWS', icon: Server, level: 65 }
+    { name: 'HTML/CSS', icon: Code, level: 85 },
+    { name: 'JavaScript', icon: Code, level: 80 },
+    { name: 'React', icon: Code, level: 75 },
+    { name: 'Node.js', icon: Server, level: 70 },
+    { name: 'Python', icon: Code, level: 75 },
+    { name: 'MongoDB', icon: Database, level: 65 },
+    { name: 'Git/GitHub', icon: Code, level: 80 },
+    { name: 'MySQL', icon: Database, level: 70 }
   ];
 
   const projects = [
     {
-      title: 'E-Commerce Platform',
-      description: 'A full-stack e-commerce solution built with React, Node.js, and MongoDB. Features include user authentication, payment processing, and admin dashboard.',
-      image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80',
-      tags: ['React', 'Node.js', 'MongoDB', 'Stripe'],
-      github: '#',
+      title: 'QR Code Attendance System',
+      description: 'A modern attendance tracking system using QR code technology. Features real-time attendance marking, automated reporting, and admin dashboard for managing student/employee attendance records.',
+      image: 'https://images.unsplash.com/photo-1516321165247-4aa89a48be28?auto=format&fit=crop&w=800&q=80',
+      tags: ['React', 'Node.js', 'QR Code', 'Database'],
+      github: 'https://github.com/Harikrishnan120A/qr-code-attendance-system',
       live: '#'
     },
     {
-      title: 'Weather Dashboard',
-      description: 'A responsive weather application with real-time data visualization, location-based forecasts, and interactive charts.',
-      image: 'https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?auto=format&fit=crop&w=800&q=80',
-      tags: ['React', 'TypeScript', 'Chart.js', 'Weather API'],
-      github: '#',
+      title: 'Migra Care 2.0',
+      description: 'A comprehensive healthcare management platform designed for migrant workers. Provides medical record management, appointment scheduling, and multilingual support for better healthcare accessibility.',
+      image: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=800&q=80',
+      tags: ['Healthcare', 'Web App', 'Database', 'Multilingual'],
+      github: 'https://github.com/Harikrishnan120A/migra-care-2.0',
       live: '#'
     },
     {
-      title: 'Task Management App',
-      description: 'A collaborative task management application with real-time updates, drag-and-drop functionality, and team collaboration features.',
-      image: 'https://images.unsplash.com/photo-1611224923853-80b023f02d71?auto=format&fit=crop&w=800&q=80',
-      tags: ['React', 'Socket.io', 'Express', 'PostgreSQL'],
-      github: '#',
+      title: 'ZYRA',
+      description: 'An innovative project showcasing modern web development practices. Built with cutting-edge technologies to deliver a seamless user experience and robust functionality.',
+      image: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=800&q=80',
+      tags: ['Modern Web', 'Innovation', 'Frontend', 'Backend'],
+      github: 'https://github.com/Harikrishnan120A/ZYRA',
       live: '#'
     }
   ];
@@ -147,17 +146,28 @@ function App() {
       <section id="home" className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-purple-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="space-y-8">
-            <div className="w-32 h-32 mx-auto rounded-full bg-gradient-to-r from-blue-600 to-purple-600 flex items-center justify-center text-white text-4xl font-bold">
-              HK
+            <div className="w-32 h-32 mx-auto rounded-full overflow-hidden border-4 border-white shadow-lg">
+              <img 
+                src="/profile.png" 
+                alt="Harikrishnan - Full Stack Developer" 
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  // Fallback to initials if image fails to load
+                  e.currentTarget.style.display = 'none';
+                  if (e.currentTarget.parentElement) {
+                    e.currentTarget.parentElement.innerHTML = '<div class="w-full h-full bg-gradient-to-r from-blue-600 to-purple-600 flex items-center justify-center text-white text-4xl font-bold">HK</div>';
+                  }
+                }}
+              />
             </div>
             <div>
-              <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-4">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-4 leading-tight">
                 Hello, I'm{' '}
                 <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                  Hari
+                  Harikrishnan
                 </span>
               </h1>
-              <p className="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto">
+              <p className="text-lg sm:text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto px-4">
                 A passionate Full Stack Developer creating amazing digital experiences
                 with modern technologies and clean design.
               </p>
@@ -177,13 +187,13 @@ function App() {
               </div>
             </div>
             <div className="flex justify-center space-x-6">
-              <a href="#" className="text-gray-600 hover:text-blue-600 transition-colors">
+              <a href="https://github.com/Harikrishnan120A" target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-blue-600 transition-colors">
                 <Github size={24} />
               </a>
-              <a href="#" className="text-gray-600 hover:text-blue-600 transition-colors">
+              <a href="https://www.linkedin.com/in/harikrishnan-a-160481371" target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-blue-600 transition-colors">
                 <Linkedin size={24} />
               </a>
-              <a href="#" className="text-gray-600 hover:text-blue-600 transition-colors">
+              <a href="mailto:aharikrishnanofficial@gmail.com" className="text-gray-600 hover:text-blue-600 transition-colors">
                 <Mail size={24} />
               </a>
             </div>
@@ -207,13 +217,24 @@ function App() {
           
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <div className="w-full h-80 bg-gradient-to-br from-blue-100 to-purple-100 rounded-2xl flex items-center justify-center">
-                <div className="text-6xl text-blue-600">👨‍💻</div>
+              <div className="w-full h-80 bg-gradient-to-br from-blue-100 to-purple-100 rounded-2xl overflow-hidden flex items-center justify-center">
+                <img 
+                  src="/profile.png" 
+                  alt="Harikrishnan - Professional Photo" 
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    // Fallback to emoji if image fails to load
+                    e.currentTarget.style.display = 'none';
+                    if (e.currentTarget.parentElement) {
+                      e.currentTarget.parentElement.innerHTML = '<div class="text-6xl text-blue-600">👨‍💻</div>';
+                    }
+                  }}
+                />
               </div>
             </div>
             <div className="space-y-6">
               <p className="text-lg text-gray-700 leading-relaxed">
-                With over 3 years of experience in full-stack development, I specialize in 
+                With over 1 year of experience in full-stack development, I specialize in 
                 building scalable web applications using modern technologies. My journey 
                 started with a curiosity for how things work, and it has evolved into a 
                 passion for creating digital solutions that make a difference.
@@ -226,7 +247,7 @@ function App() {
               </p>
               <div className="flex items-center space-x-4 text-gray-600">
                 <MapPin size={20} />
-                <span>San Francisco, CA</span>
+                <span>Kovilpatti, Tamil Nadu</span>
               </div>
               <div className="flex items-center space-x-4 text-gray-600">
                 <Calendar size={20} />
@@ -353,22 +374,22 @@ function App() {
               <div className="space-y-4">
                 <div className="flex items-center space-x-3">
                   <Mail className="text-blue-400" size={20} />
-                  <span className="text-gray-300">hello@hari.dev</span>
+                  <span className="text-gray-300">aharikrishnanofficial@gmail.com</span>
                 </div>
                 <div className="flex items-center space-x-3">
                   <MapPin className="text-blue-400" size={20} />
-                  <span className="text-gray-300">San Francisco, CA</span>
+                  <span className="text-gray-300">Kovilpatti, Tamil Nadu</span>
                 </div>
               </div>
               
               <div className="flex space-x-6">
-                <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors">
+                <a href="https://github.com/Harikrishnan120A" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
                   <Github size={24} />
                 </a>
-                <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors">
+                <a href="https://www.linkedin.com/in/harikrishnan-a-160481371" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
                   <Linkedin size={24} />
                 </a>
-                <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors">
+                <a href="mailto:aharikrishnanofficial@gmail.com" className="text-gray-400 hover:text-blue-400 transition-colors">
                   <Mail size={24} />
                 </a>
               </div>
@@ -419,7 +440,7 @@ function App() {
       <footer className="bg-gray-950 text-gray-400 py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <p>&copy; 2025 Hari. All rights reserved.</p>
+            <p>&copy; 2025 Harikrishnan. All rights reserved.</p>
             <p className="mt-2">Built with React, TypeScript, and Tailwind CSS</p>
           </div>
         </div>
